@@ -1,0 +1,39 @@
+title: Granola
+description: Import Granola meeting notes and folders into Port.
+icon: Apps
+docs: https://github.com/lordsarcastic/granola-integration#readme
+formMappingEnabled: true
+features:
+  - type: exporter
+    section: AI Agents
+    resources:
+      - kind: note
+      - kind: folder
+saas:
+  enabled: false
+configurations:
+  - name: granolaApiKey
+    required: true
+    type: string
+    sensitive: true
+    description: Granola API key with access to the notes and folders to sync.
+  - name: granolaApiHost
+    required: false
+    type: url
+    default: https://public-api.granola.ai
+    description: Granola Public API base URL.
+  - name: webhookSigningSecret
+    required: false
+    type: string
+    sensitive: true
+    description: Signing secret from a Granola webhook. It must start with whsec_.
+  - name: appHost
+    required: false
+    type: url
+    description: Public integration host that receives Granola webhooks.
+deploymentMethodRequirements:
+  - type: default
+    configurations:
+      - granolaApiKey
+deploymentMethodOverride:
+  - type: docker

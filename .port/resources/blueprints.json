@@ -1,0 +1,82 @@
+[
+  {
+    "identifier": "granolaFolder",
+    "title": "Granola Folder",
+    "icon": "Folder",
+    "schema": {
+      "properties": {
+        "parentFolderId": {
+          "type": "string",
+          "title": "Parent Folder ID"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "parentFolder": {
+        "title": "Parent Folder",
+        "target": "granolaFolder",
+        "required": false,
+        "many": false
+      }
+    }
+  },
+  {
+    "identifier": "granolaNote",
+    "title": "Granola Note",
+    "icon": "Document",
+    "schema": {
+      "properties": {
+        "owner": {
+          "type": "object",
+          "title": "Owner"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        },
+        "webUrl": {
+          "type": "string",
+          "format": "url",
+          "title": "Web URL"
+        },
+        "calendarEvent": {
+          "type": "object",
+          "title": "Calendar Event"
+        },
+        "attendees": {
+          "type": "array",
+          "title": "Attendees"
+        },
+        "summaryText": {
+          "type": "string",
+          "title": "Summary Text"
+        },
+        "summaryMarkdown": {
+          "type": "string",
+          "format": "markdown",
+          "title": "Summary Markdown"
+        },
+        "transcript": {
+          "type": "array",
+          "title": "Transcript"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "folders": {
+        "title": "Folders",
+        "target": "granolaFolder",
+        "required": false,
+        "many": true
+      }
+    }
+  }
+]

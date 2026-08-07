@@ -1,0 +1,39 @@
+resources:
+  - kind: folder
+    selector:
+      query: "true"
+      pageSize: 30
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .name
+          blueprint: '"granolaFolder"'
+          properties:
+            parentFolderId: .parent_folder_id
+          relations:
+            parentFolder: .parent_folder_id
+
+  - kind: note
+    selector:
+      query: "true"
+      pageSize: 30
+      includeTranscript: false
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .title
+          blueprint: '"granolaNote"'
+          properties:
+            owner: .owner
+            createdAt: .created_at
+            updatedAt: .updated_at
+            webUrl: .web_url
+            calendarEvent: .calendar_event
+            attendees: .attendees
+            summaryText: .summary_text
+            summaryMarkdown: .summary_markdown
+            transcript: .transcript
+          relations:
+            folders: '[.folder_membership[]?.folder_id]'
